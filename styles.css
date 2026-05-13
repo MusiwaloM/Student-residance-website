@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+.top-bar {
+  background: #0f2d52;
+  color: #ffffff;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.top-bar h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.6rem;
+}
+
+.top-bar p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.auth-card {
+  max-width: 360px;
+  width: 100%;
+  justify-self: center;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 20px rgba(15, 45, 82, 0.08);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.9rem;
+}
+
+label {
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  padding: 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+button {
+  background: #1565d8;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #0f52b8;
+}
+
+.danger-btn {
+  background: #c0392b;
+}
+
+.danger-btn:hover {
+  background: #a13023;
+}
+
+#studentLoginForm,
+#authLoginForm,
+#managerRegistrationForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.more-options-wrap {
+  position: relative;
+}
+
+.icon-btn {
+  min-width: 42px;
+  padding: 0.4rem 0.7rem;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.more-options-menu {
+  position: absolute;
+  top: 2.2rem;
+  right: 0;
+  width: 200px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(15, 45, 82, 0.14);
+  padding: 0.5rem;
+  z-index: 5;
+}
+
+.more-options-menu button {
+  width: 100%;
+  text-align: left;
+  margin: 0;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.more-options-menu button:hover {
+  background: #eef4ff;
+}
+
+.management-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.8rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  padding: 0.65rem;
+  vertical-align: top;
+}
+
+th {
+  background: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.success-message {
+  margin-top: 0.9rem;
+  color: #047857;
+  font-weight: 700;
+}
+
+.complaint-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  display: block;
+}

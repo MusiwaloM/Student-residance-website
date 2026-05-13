@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Residence Complaint Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Student Residence Portal</h1>
+    <p>Report issues quickly. Management reviews complaints in one place.</p>
+  </header>
+
+  <main class="container">
+    <section id="registrationSection" class="card auth-card" hidden>
+      <h2>Register New Student</h2>
+      <form id="studentForm">
+        <div class="form-row">
+          <label for="residentName">Full Name</label>
+          <input id="residentName" name="residentName" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="residentStudentId">Student Number</label>
+          <input id="residentStudentId" name="residentStudentId" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="residentStudentPin">Student PIN</label>
+          <input id="residentStudentPin" name="residentStudentPin" type="password" required />
+        </div>
+
+        <button type="submit">Register New Student</button>
+      </form>
+      <p id="studentSuccessMessage" class="success-message" hidden>
+        Student recorded successfully.
+      </p>
+    </section>
+
+    <section id="registeredStudentsSection" class="card" hidden>
+      <div class="management-header">
+        <h2>Registered Residence Students</h2>
+        <div>
+          <button id="clearStudentsBtn" class="danger-btn" type="button">Clear Students</button>
+          <button id="managementLogoutAction" class="danger-btn" type="button">Logout</button>
+        </div>
+      </div>
+      <p class="muted">Every new resident must be recorded here.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Recorded On</th>
+              <th>Full Name</th>
+              <th>Student Number</th>
+              <th>Allocated Room</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+      <p id="studentsEmptyState" class="muted">No students recorded yet.</p>
+    </section>
+
+    <section id="authSection" class="card auth-card">
+      <div class="auth-header">
+        <h2>Login</h2>
+        <div class="more-options-wrap">
+          <button id="moreOptionsBtn" class="icon-btn" type="button" aria-label="More options">...</button>
+          <div id="moreOptionsMenu" class="more-options-menu" hidden>
+            <button id="openStudentRegistrationBtn" type="button">Register New Student</button>
+            <button id="openManagerRegistrationBtn" type="button">Register Manager</button>
+          </div>
+        </div>
+      </div>
+      <p id="authStatus" class="muted">Enter your username and PIN.</p>
+      <form id="authLoginForm">
+        <div class="form-row">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="loginUsername" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="loginPin">PIN</label>
+          <input id="loginPin" name="loginPin" type="password" required />
+        </div>
+        <button id="authLoginSubmitBtn" type="submit">LOGIN</button>
+        <button id="studentLogoutBtn" class="danger-btn" type="button" hidden>Logout</button>
+      </form>
+    </section>
+
+    <section id="managerRegistrationSection" class="card auth-card" hidden>
+      <h2>Register New Manager</h2>
+      <form id="managerRegistrationForm">
+        <div class="form-row">
+          <label for="registerManagerName">Full Name</label>
+          <input id="registerManagerName" name="registerManagerName" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="registerManagerId">Manager ID</label>
+          <input id="registerManagerId" name="registerManagerId" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="registerManagerPin">Manager PIN</label>
+          <input id="registerManagerPin" name="registerManagerPin" type="password" required />
+        </div>
+        <button type="submit">Register Manager</button>
+      </form>
+      <p id="managerRegistrationSuccess" class="success-message" hidden>Manager registered successfully.</p>
+    </section>
+
+    <section id="complaintEntrySection" class="card" hidden>
+      <h2>Submit a Complaint</h2>
+      <form id="complaintForm">
+        <div class="form-row">
+          <label for="studentName">Student Name</label>
+          <input id="studentName" name="studentName" type="text" required readonly />
+        </div>
+
+        <div class="form-row">
+          <label for="roomNumber">Allocated Room</label>
+          <input id="roomNumber" name="roomNumber" type="text" required readonly />
+        </div>
+
+        <div class="form-row">
+          <label for="category">Issue Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Water & Electricity">Water & Electricity</option>
+            <option value="Security">Security</option>
+            <option value="Cleanliness">Cleanliness</option>
+            <option value="Noise">Noise</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="issueDetails">Issue Details</label>
+          <textarea id="issueDetails" name="issueDetails" rows="5" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="issuePhoto">Photo of the issue (required)</label>
+          <input id="issuePhoto" name="issuePhoto" type="file" accept="image/*" required />
+        </div>
+
+        <button type="submit">Submit Complaint</button>
+      </form>
+
+      <p id="successMessage" class="success-message" hidden>
+        Complaint submitted successfully.
+      </p>
+    </section>
+
+    <section id="managementComplaintsSection" class="card" hidden>
+      <div class="management-header">
+        <h2>Management Dashboard</h2>
+        <button id="clearComplaintsBtn" class="danger-btn" type="button">Clear All</button>
+      </div>
+      <p class="muted">All submitted student complaints are shown below.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Student</th>
+              <th>Room</th>
+              <th>Category</th>
+              <th>Issue</th>
+              <th>Photo</th>
+            </tr>
+          </thead>
+          <tbody id="complaintsTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="muted">No complaints submitted yet.</p>
+    </section>
+
+    <section id="laundryManagementSection" class="card" hidden>
+      <h2>Management Laundry Scheduling</h2>
+      <form id="laundryForm">
+        <div class="form-row">
+          <label for="laundryApartment">Apartment / Room</label>
+          <input id="laundryApartment" name="laundryApartment" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="laundryDate">Laundry Date</label>
+          <input id="laundryDate" name="laundryDate" type="date" required />
+        </div>
+        <button type="submit">Save Laundry Date</button>
+      </form>
+      <p id="laundrySuccessMessage" class="success-message" hidden>
+        Laundry schedule saved.
+      </p>
+    </section>
+
+    <section id="laundryDatesSection" class="card" hidden>
+      <div class="management-header">
+        <h2>Student Laundry Dates</h2>
+        <button id="clearLaundryBtn" class="danger-btn" type="button">Clear Laundry Dates</button>
+      </div>
+      <p class="muted">Management-assigned laundry dates per apartment.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Apartment / Room</th>
+              <th>Laundry Date</th>
+            </tr>
+          </thead>
+          <tbody id="laundryTableBody"></tbody>
+        </table>
+      </div>
+      <p id="laundryEmptyState" class="muted">No laundry dates scheduled yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
